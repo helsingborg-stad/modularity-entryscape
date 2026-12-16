@@ -28,13 +28,13 @@ class Entryscape extends \Modularity\Module
         $data = [];
 
         //Append field config
-        $data = array_merge($data, (array) \Modularity\Helper\FormatObject::camelCase(get_fields($this->ID)));
+        $data = array_merge($data, (array) \Modularity\Helper\FormatObject::camelCase($this->getFields()));
 
         //Get slug of clickurl
-        $data['entryscapeClickUrl'] = $this->getSlugFromUrl($data['entryscapeClickUrl']);
+        $data['entryscapeClickUrl'] = $this->getSlugFromUrl($data['entryscapeClickUrl'] ?? '');
 
         //Remove slashes
-        $data['entryscapeStore'] = $this->trimSlashes($data['entryscapeStore']);
+        $data['entryscapeStore'] = $this->trimSlashes($data['entryscapeStore'] ?? '');
 
         //Translations
         $data['lang'] = (object) [
@@ -61,7 +61,7 @@ class Entryscape extends \Modularity\Module
      */
     private function getSlugFromUrl($url): string
     {
-        return $this->trimSlashes(parse_url($url, PHP_URL_PATH));
+        return $this->trimSlashes(parse_url($url, PHP_URL_PATH) ?: '');
     }
 
     /**

@@ -1,5 +1,19 @@
+@if (empty($entryscapeStore))
+    @if (current_user_can('edit_modules'))
+        @notice([
+            'type' => 'info',
+            'message' => [
+                'title' => __('Entryscape', 'modularity-entryscape'),
+                'text' => __('Enter the Entryscape store URL to display datasets.', 'modularity-entryscape'),
+            ],
+            'icon' => ['name' => 'info'],
+        ])
+        @endnotice
+    @endif
+    @php return; @endphp
+@endif
 <!-- Mountpoint -->
-@if($entryscapeViewtype == 'single')
+@if(($entryscapeViewtype ?? '') === 'single')
     <div data-entryscape="datasetView"></div>
 @else 
     <div data-entryscape="datasetFacetSearchLayout" data-entryscape-include-data-preview="false"></div>
@@ -13,7 +27,7 @@
     window.__entryscape_config = (window.__entryscape_config || []).concat([{
         block: 'config',
         entrystore: '{{$entryscapeStore}}/store',
-        context: '{{$entryscapeContextId}}',
+        context: '{{ $entryscapeContextId ?? '' }}',
         clicks: {
             dataset: '/{{$entryscapeClickUrl}}/'
         },
