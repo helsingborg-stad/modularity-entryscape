@@ -134,3 +134,6 @@ msgstr ""
 
 #~ msgid "Add new %s"
 #~ msgstr "Lägg till ny %s"
+
+msgid "Enter the Entryscape store URL to display datasets."
+msgstr "Ange webbadressen till Entryscape för att visa datamängder."
