@@ -38,6 +38,8 @@ class Entryscape extends \Modularity\Module
 
         //Translations
         $data['lang'] = (object) [
+            'configurationTitle' => __('Entryscape', 'modularity-entryscape'),
+            'configurationMessage' => __('Enter the Entryscape store URL to display datasets.', 'modularity-entryscape'),
             'numberOfResults' => __('results returned on your query.', 'modularity-entryscape'),
             'noResults' => __('No dataset is matching your search query.', 'modularity-entryscape'),
             'numberOfItemsInDirectory' => __('items in directory.', 'modularity-entryscape'),
@@ -50,7 +52,27 @@ class Entryscape extends \Modularity\Module
             'lessInfo' => __('Less information', 'modularity-entryscape'),
         ];
 
+        $data['hasContent'] = !empty($data['entryscapeStore']);
+
+        if ($data['hasContent']) {
+            $data['templates'] = $this->getTemplates($data['lang']);
+        }
+
         return $data;
+    }
+
+    private function getTemplates(object $lang): object
+    {
+        return (object) [
+            'datasetView' => modularity_entryscape_render_blade_view('dataset.datasetView', ['lang' => $lang]),
+            'facetSearchLayout' => modularity_entryscape_render_blade_view('dataset.datasetFacetSearchLayout'),
+            'filteredResults' => modularity_entryscape_render_blade_view('dataset.datasetResults', ['lang' => $lang, 'hasFilter' => true]),
+            'results' => modularity_entryscape_render_blade_view('dataset.datasetResults', ['lang' => $lang, 'hasFilter' => false]),
+            'notice' => modularity_entryscape_render_blade_view('dataset.notice', ['title' => '', 'message' => $lang->noResults]),
+            'rowHead' => modularity_entryscape_render_blade_view('dataset.datasetListRowHead'),
+            'listBody' => modularity_entryscape_render_blade_view('dataset.datasetListBody'),
+            'preview' => modularity_entryscape_render_blade_view('dataset.datasetPreview'),
+        ];
     }
 
     /**
